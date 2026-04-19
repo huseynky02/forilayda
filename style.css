@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+    --bg-color: #0b0c10;
+    --surface-color: rgba(30, 20, 40, 0.7); /* Darker glass surface */
+    --primary: #59d2fe; /* Light blue */
+    --secondary: #ff85a1; /* Pastel pink */
+    --text-main: #f0f0f0; /* Crisp white */
+    --text-muted: #d0d0d0;
+    --text-highlight: #ff007f;
+    --win-color: #39ff14;
+    --lose-color: #ff003c;
+    --tie-color: #fce803;
+    
+    --font-arcade: 'Press Start 2P', cursive;
+    --font-retro: 'VT323', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-retro);
+}
+
+body {
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fbc2eb, #a18cd1);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating particle effect (romantic vibe) */
+body::before {
+    content: '💖 ✨ 💖 ✨';
+    position: absolute;
+    top: -10%;
+    left: 10%;
+    font-size: 2rem;
+    width: 200%;
+    word-spacing: 50vw;
+    line-height: 50vh;
+    white-space: pre-wrap;
+    opacity: 0.15;
+    animation: floatUp 20s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::after {
+    content: '✨ 💖 ✨ 💖';
+    position: absolute;
+    top: -10%;
+    left: 25%;
+    font-size: 1.5rem;
+    width: 200%;
+    word-spacing: 40vw;
+    line-height: 60vh;
+    white-space: pre-wrap;
+    opacity: 0.1;
+    animation: floatUpDelay 25s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+@keyframes floatUpDelay {
+    0% { transform: translateY(100vh) rotate(180deg); }
+    100% { transform: translateY(-100vh) rotate(-180deg); }
+}
+
+#app-container {
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    max-height: 850px;
+    background-color: transparent;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+}
+
+/* Header & Nav */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    z-index: 10;
+    position: relative;
+}
+
+.back-btn {
+    position: absolute;
+    left: 20px;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 30px;
+    cursor: pointer;
+    display: none;
+    text-shadow: 0 0 5px var(--primary);
+}
+
+h1#page-title {
+    font-family: var(--font-arcade);
+    font-size: 1.5rem;
+    color: var(--text-highlight);
+    text-shadow: 2px 2px 0px #000, 0 0 10px var(--text-highlight);
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* Screens */
+.screen {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: none;
+    animation: flickerIn 0.4s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes flickerIn {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    75% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Ana Sayfa Arka Plan & Çerçevesi */
+#screen-home {
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    height: 100%;
+}
+
+#screen-home.active {
+    display: flex;
+}
+
+.hero-image-container {
+    width: 200px;
+    height: 200px;
+    margin-top: 30px;
+    border-radius: 50%; /* Oval/Circle frame */
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 105, 180, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: floatingFrame 5s ease-in-out infinite;
+    z-index: 5;
+}
+
+@keyframes floatingFrame {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Ana Sayfa Butonları - Floating Bottom Half */
+.menu-grid {
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.menu-btn {
+    width: 100px;
+    height: 100px;
+    background: var(--surface-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    border-radius: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.menu-btn span {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    color: #fff;
+    font-family: var(--font-arcade);
+    font-weight: normal;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.menu-btn:hover, .menu-btn:active {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(255, 105, 180, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.menu-btn:active span {
+    color: #fff;
+}
+
+/* Dersler Kısmı */
+.ders-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ders-row {
+    background: var(--surface-color);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.ders-title {
+    font-size: 1.3rem;
+    font-family: var(--font-arcade);
+    color: #fff;
+    margin-bottom: 15px;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.ders-inputs {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.ders-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ders-side label {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    margin-bottom: 5px;
+}
+
+.ders-side input {
+    width: 60px;
+    padding: 10px;
+    font-size: 1.5rem;
+    text-align: center;
+    background-color: #000;
+    border: 2px solid #555;
+    color: white;
+    font-family: var(--font-arcade);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ders-side input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+/* Müzik Kısmı */
+.music-input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    background-color: var(--surface-color);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.music-input-area input {
+    padding: 12px;
+    border: 2px solid #555;
+    background-color: #000;
+    color: var(--primary);
+    font-size: 1.4rem;
+    outline: none;
+}
+.music-input-area input:focus {
+    border-color: var(--primary);
+}
+
+.music-input-area button {
+    padding: 12px;
+    background-color: var(--text-highlight);
+    color: #fff;
+    border: 2px solid #fff;
+    font-family: var(--font-arcade);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    text-transform: uppercase;
+}
+.music-input-area button:active {
+    background-color: #cc0066;
+    transform: translateY(2px);
+}
+
+.music-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.music-item {
+    background-color: var(--surface-color);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 6px solid var(--text-highlight);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.music-item-title {
+    font-size: 1.4rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.music-item-date {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+    text-align: right;
+}
+
+/* Notlar */
+.notes-box {
+    width: 100%;
+    background-color: #000;
+    border: 4px solid var(--primary);
+    padding: 20px;
+    color: var(--win-color);
+    font-size: 1.5rem;
+    line-height: 1.6;
+    box-shadow: 0 0 15px var(--primary), inset 0 0 10px var(--primary);
+    text-shadow: 0 0 5px var(--win-color);
+}
+.notes-box p {
+    margin-bottom: 15px;
+}

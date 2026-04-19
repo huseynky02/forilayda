@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FOR ILAYDA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <header>
+            <button class="back-btn" id="back-btn" onclick="goHome()">&#9664;</button>
+            <h1 id="page-title">FOR ILAYDA</h1>
+        </header>
+
+        <!-- ANA SAYFA -->
+        <main id="screen-home" class="screen active">
+
+            <div class="hero-image-container">
+                <img src="girl.jpg" alt="Ilayda" onerror="this.src='ilayda.png'" class="hero-image">
+            </div>
+
+            <!-- 5 Retro Icons at bottom half -->
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="openScreen('oyunlar', 'OYUNLAR')">
+                    🕹️<span>Oyun</span>
+                </button>
+                <button class="menu-btn" onclick="openScreen('dersler', 'DERSLER')">
+                    💾<span>Ders</span>
+                </button>
+                <button class="menu-btn" onclick="openScreen('notlar', 'NOTLAR')">
+                    📜<span>Not</span>
+                </button>
+                <button class="menu-btn" onclick="openScreen('muzik', 'MUZIK')">
+                    📻<span>Muzik</span>
+                </button>
+                <button class="menu-btn" onclick="openScreen('ayarlar', 'AYARLAR')">
+                    ⚙️<span>Ayar</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- OYUNLAR -->
+        <main id="screen-oyunlar" class="screen">
+            <div id="game-menu" style="text-align: center; margin-top: 20px;">
+                <p style="margin-bottom: 20px; font-size: 1.2rem; color: var(--primary);">> OYUN MODULU AKTIF << /p>
+                        <button class="menu-btn" style="width: 100%; height: auto; padding: 20px; margin-bottom: 15px;"
+                            onclick="startFlappyTooth()">
+                            🦷 FLAPPY TOOTH
+                        </button>
+                        <button class="menu-btn" style="width: 100%; height: auto; padding: 20px; margin-bottom: 15px;"
+                            onclick="startDentalCatcher()">
+                            🛒 DISCI SEPETI
+                        </button>
+            </div>
+
+            <div id="game-container"
+                style="display: none; position: relative; width: 100%; height: 60vh; background: #000; border: 4px solid var(--secondary); margin-top: 20px;">
+                <canvas id="gameCanvas" width="300" height="400"
+                    style="width: 100%; height: 100%; display: block;"></canvas>
+                <div id="game-overlay"
+                    style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); display:flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <h2 id="game-title"
+                        style="color: var(--primary); margin-bottom: 20px; font-family: var(--font-arcade); font-size: 1.2rem;">
+                        OYUN</h2>
+                    <p id="game-score" style="margin-bottom: 20px; font-size: 1.5rem; text-align: center;">Skor: 0</p>
+                    <button onclick="restartCurrentGame()"
+                        style="padding: 15px 30px; font-family: var(--font-arcade); background: var(--text-highlight); color: white; border: none; cursor: pointer; border-radius: 10px;">TEKRAR
+                        OYNA</button>
+                    <button onclick="exitGame()"
+                        style="margin-top: 15px; padding: 10px 20px; font-family: var(--font-arcade); background: #333; color: white; border: none; cursor: pointer; border-radius: 10px;">CIKIS</button>
+                </div>
+            </div>
+
+            <p id="game-instructions"
+                style="display: none; margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.5); border-radius: 10px; font-size: 0.95rem; text-align: center; color: var(--text-main); text-shadow: 0 1px 3px rgba(0,0,0,0.8); line-height: 1.4;">
+            </p>
+        </main>
+
+        <!-- DERSLER -->
+        <main id="screen-dersler" class="screen">
+            <div class="ders-container" id="ders-list">
+                <p style="text-align: center;">> YUKLENIYOR...</p>
+            </div>
+
+            <div id="ders-summary"
+                style="margin-top: 30px; padding: 15px; background: rgba(30, 20, 40, 0.8); backdrop-filter: blur(10px); border: 2px solid var(--primary); border-radius: 15px; text-align: center; color: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.4); display: none;">
+            </div>
+        </main>
+
+        <!-- NOTLAR -->
+        <main id="screen-notlar" class="screen">
+            <div class="notes-box">
+                <p>> Telefonuna bağlanılıyor...</p>
+                <p>Şaka la şaka.</p>
+                <p>Bu sayfayı yaparken her satırde sebebi bende sorguladım ama anlamı yok.</p>
+                <p>Ne anlam yüklemek istersen... Ben antrenman olsun diye bir projeye başlamak istedim. Aklıma bu geldi.
+                    Boşa gitmesin diye sana uyarlıyorum. Ama bu işin bahanesi tabii.</p>
+                <p>Bu arada bu sayfaya bakıp unutmak yerine notlarını ders kısmına girip benimle kapıştırabilirsin.
+                    Burayı arada kontrol edersin not bırakırım.Oyunlarıda dişçide sıkılırsan oyna diye koydum.
+                    Umuyorum yüzünü güldürebilmişimdir. Most woman smile 😊
+                </p>
+            </div>
+            <div style="margin-top: 30px; display: flex; justify-content: center;">
+                <img src="hacker.png" alt="Hacker"
+                    style="width: 150px; height: 150px; object-fit: cover; border: 4px solid var(--win-color); border-radius: 15px; box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);">
+            </div>
+        </main>
+
+        <!-- MÜZİK -->
+        <main id="screen-muzik" class="screen">
+            <div class="music-input-area">
+                <input type="text" id="music-singer" placeholder="SARKICI // ARTIST">
+                <input type="text" id="music-song" placeholder="SARKI // TRACK">
+                <button onclick="addMusic()">SISTEME YUKLE</button>
+            </div>
+            <div class="music-list" id="music-list">
+                <p style="text-align: center;">> VERI BEKLENIYOR...</p>
+            </div>
+        </main>
+
+        <!-- AYARLAR -->
+        <main id="screen-ayarlar" class="screen">
+            <p style="text-align: center; font-size: 1.5rem; margin-top: 50px; color: var(--text-highlight);">"Pek bi
+                ayar yok, ayarsız olduğum bilinen bir gerçek."</p>
+        </main>
+    </div>
+
+    <script src="game_flappy.js"></script>
+    <script src="game_catcher.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
